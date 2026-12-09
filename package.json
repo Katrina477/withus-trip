@@ -1,0 +1,33 @@
+{
+  "name": "withus",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:h5": "uni --host 0.0.0.0",
+    "build:h5": "uni build",
+    "build:mp-weixin": "uni build -p mp-weixin",
+    "test": "node --test tests/*.test.js",
+    "styles:h5": "node scripts/generate-h5-styles.mjs",
+    "predev:h5": "npm run styles:h5",
+    "prebuild:h5": "npm run styles:h5",
+    "test:e2e": "playwright test",
+    "format": "prettier --write src tests scripts *.js package.json",
+    "dev:api": "node server/index.cjs",
+    "dev:lan": "node scripts/dev-lan.cjs",
+    "bundle:server": "node server/build-core.cjs"
+  },
+  "dependencies": {
+    "@dcloudio/uni-app": "^3.0.0-alpha-5030820261124002",
+    "@dcloudio/uni-components": "^3.0.0-alpha-5030820261124002",
+    "@dcloudio/uni-h5": "^3.0.0-alpha-5030820261124002",
+    "@dcloudio/uni-mp-weixin": "^3.0.0-alpha-5030820261124002",
+    "vue": "^3.4.21"
+  },
+  "devDependencies": {
+    "@dcloudio/vite-plugin-uni": "^3.0.0-alpha-5030820261124002",
+    "@playwright/test": "^1.65.2",
+    "prettier": "^3.10.1",
+    "vite": "^5.2.8"
+  }
+}

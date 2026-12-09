@@ -1,0 +1,69 @@
+{
+  "startedAt": "2026-12-06T10:52:47.450Z",
+  "origin": "http://127.0.0.1:5174",
+  "api": "http://127.0.0.1:8787/api",
+  "steps": [
+    {
+      "name": "四个独立 Chromium 进程通过 UI 注册，用户 ID 与令牌均不同",
+      "status": "pass",
+      "evidence": {
+        "browserProcesses": 4,
+        "isolatedContexts": 4,
+        "distinctUserIds": 4,
+        "distinctTokens": 4
+      }
+    },
+    {
+      "name": "A 通过 UI 创建空白旅行，服务端生成随机邀请码",
+      "status": "pass",
+      "evidence": {
+        "empty": true,
+        "inviteBits": 144
+      }
+    },
+    {
+      "name": "未加入成员拒绝读取/写入；无令牌拒绝；错误密码与无效邀请码拒绝",
+      "status": "pass",
+      "evidence": {
+        "outsiderRead": "FORBIDDEN",
+        "outsiderWrite": "FORBIDDEN",
+        "noToken": "AUTH",
+        "invalidInvite": "NOT_FOUND"
+      }
+    },
+    {
+      "name": "B、C、D 各自在 UI 输入邀请码加入，重复加入不产生重复成员",
+      "status": "fail",
+      "error": "{\"ok\":false,\"error\":\"邀请码无效\",\"code\":\"NOT_FOUND\"}\n\nfalse !== true\n"
+    }
+  ],
+  "accounts": [
+    {
+      "name": "审计A",
+      "userId": "08a7d4b442ce54ba54ce3789c048f29eb529",
+      "email": "audit-1796554367450-A@withus.test"
+    },
+    {
+      "name": "审计B",
+      "userId": "f1c7d9cb25bec33d42b4eb3ad92ff62808c7",
+      "email": "audit-1796554367450-B@withus.test"
+    },
+    {
+      "name": "审计C",
+      "userId": "af72da90f1e6f342665e0ae3819e16a9d0a1",
+      "email": "audit-1796554367450-C@withus.test"
+    },
+    {
+      "name": "审计D",
+      "userId": "8ddb5c038a1c46913d98bb8db43a1eb4a237",
+      "email": "audit-1796554367450-D@withus.test"
+    }
+  ],
+  "trip": {
+    "id": "9be40370aba2e6df9d2e5612b85e65309462",
+    "name": "四人真实协作审计-1796554367450",
+    "inviteLength": 36
+  },
+  "status": "fail",
+  "error": "{\"ok\":false,\"error\":\"邀请码无效\",\"code\":\"NOT_FOUND\"}\n\nfalse !== true\n"
+}
