@@ -1,0 +1,234 @@
+{
+  "startedAt": "2026-12-06T10:54:54.011Z",
+  "origin": "http://127.0.0.1:5174",
+  "api": "http://127.0.0.1:8787/api",
+  "steps": [
+    {
+      "name": "四个独立 Chromium 进程通过 UI 注册，用户 ID 与令牌均不同",
+      "status": "pass",
+      "evidence": {
+        "browserProcesses": 4,
+        "isolatedContexts": 4,
+        "distinctUserIds": 4,
+        "distinctTokens": 4
+      }
+    },
+    {
+      "name": "A 通过 UI 创建空白旅行，服务端生成随机邀请码",
+      "status": "pass",
+      "evidence": {
+        "empty": true,
+        "inviteBits": 144
+      }
+    },
+    {
+      "name": "未加入成员拒绝读取/写入；无令牌拒绝；错误密码与无效邀请码拒绝",
+      "status": "pass",
+      "evidence": {
+        "outsiderRead": "FORBIDDEN",
+        "outsiderWrite": "FORBIDDEN",
+        "noToken": "AUTH",
+        "invalidInvite": "NOT_FOUND"
+      }
+    },
+    {
+      "name": "B、C、D 各自在 UI 输入邀请码加入，重复加入不产生重复成员",
+      "status": "pass",
+      "evidence": {
+        "members": 4,
+        "duplicateJoin": "idempotent",
+        "caseInsensitive": true
+      }
+    },
+    {
+      "name": "A UI 新增收藏，提交前 B 不可见，确认提交后 B 刷新可见",
+      "status": "pass",
+      "evidence": {
+        "beforeSubmit": 0,
+        "afterSubmit": 1
+      }
+    },
+    {
+      "name": "四个账号各自点赞，不能伪造其他成员点赞",
+      "status": "pass",
+      "evidence": {
+        "likes": 4,
+        "forgedVote": "FORBIDDEN"
+      }
+    },
+    {
+      "name": "B UI 新增行程并编辑，A 刷新看到新增与修改",
+      "status": "pass",
+      "evidence": {
+        "created": true,
+        "edited": true,
+        "start": "10:00"
+      }
+    },
+    {
+      "name": "B UI 删除行程并提交，A 刷新确认服务端删除",
+      "status": "pass",
+      "evidence": {
+        "remainingActivities": 0
+      }
+    },
+    {
+      "name": "B UI 记账 88.01 元由四人分摊，A 看到正确三笔结算",
+      "status": "pass",
+      "evidence": {
+        "cents": 8801,
+        "payer": "B",
+        "participants": 4,
+        "transfers": [
+          "审计A审计B¥ 22.01",
+          "审计C审计B¥ 22.00",
+          "审计D审计B¥ 22.00"
+        ]
+      }
+    },
+    {
+      "name": "A UI 创建任务，B UI 认领并完成，A 刷新获取真实状态",
+      "status": "pass",
+      "evidence": {
+        "owner": "B",
+        "done": true,
+        "stolenTask": "FORBIDDEN"
+      }
+    },
+    {
+      "name": "A UI 提交私密意见；B/C/D 原文读取及 B 代发被服务端拒绝",
+      "status": "pass",
+      "evidence": {
+        "source": "rules",
+        "othersRead": "FORBIDDEN",
+        "otherPublishes": "FORBIDDEN",
+        "unconfirmedPublish": "rejected",
+        "publicBeforeConsent": 0
+      }
+    },
+    {
+      "name": "A UI 主动授权发布，B 刷新只看到匿名提案，未收到原文/作者字段",
+      "status": "pass",
+      "evidence": {
+        "publicProposals": 1,
+        "includesRawText": false,
+        "includesAuthor": false
+      }
+    },
+    {
+      "name": "旧版本提交被拒绝；不能改其他成员状态或私密集合",
+      "status": "pass",
+      "evidence": {
+        "stale": "CONFLICT",
+        "forgedStatus": "FORBIDDEN",
+        "privateField": "rejected",
+        "forgedProposals": "rejected"
+      }
+    },
+    {
+      "name": "联网数据不写 localStorage；四个客户端读到相同服务端快照",
+      "status": "pass",
+      "evidence": {
+        "clients": 4,
+        "onlineTripInLocalStorage": false,
+        "tokenInLocalStorage": false,
+        "privateTextInLocalStorage": false
+      }
+    },
+    {
+      "name": "刷新页面丢失登录态；重新登录后同一用户与已提交数据恢复",
+      "status": "pass",
+      "evidence": {
+        "autoLogin": false,
+        "sameUserId": true,
+        "persistedData": true
+      }
+    },
+    {
+      "name": "退出账号撤销旧令牌；重新登录恢复旅行",
+      "status": "pass",
+      "evidence": {
+        "oldToken": "AUTH",
+        "newSession": true,
+        "sameUserId": true,
+        "persistedData": true
+      }
+    },
+    {
+      "name": "关闭 B 浏览器进程，开启全新浏览器后登录恢复旅行",
+      "status": "pass",
+      "evidence": {
+        "newBrowserProcess": true,
+        "persistedData": true
+      }
+    },
+    {
+      "name": "物理 SQLite 核验：成员关系、已提交内容、私密隔离与凭证哈希",
+      "status": "pass",
+      "evidence": {
+        "database": "E:\\myfirsthtml\\学科实践\\server\\data\\withus.sqlite",
+        "bytes": 4096,
+        "members": 4,
+        "userTripIndexes": 4,
+        "passwordAlgorithm": "scrypt salted",
+        "tokenStorage": "SHA256 key",
+        "privateFeedbackSeparate": true
+      }
+    },
+    {
+      "name": "实际终止并重新启动 8787 后端进程，原会话及数据仍可恢复",
+      "status": "pass",
+      "evidence": {
+        "previousPid": 29164,
+        "newPid": 44208,
+        "sameTrip": true,
+        "samePrivateFeedback": true,
+        "existingSessionsValid": true
+      }
+    },
+    {
+      "name": "未提交编辑刷新后丢失（明确边界），服务端已提交内容不受影响",
+      "status": "pass",
+      "evidence": {
+        "unsubmittedDraftSurvivesReload": false,
+        "committedDataSurvives": true
+      }
+    },
+    {
+      "name": "四账号页面运行异常检查",
+      "status": "pass",
+      "evidence": {
+        "pageErrors": []
+      }
+    }
+  ],
+  "accounts": [
+    {
+      "name": "审计A",
+      "userId": "57999ecc71c8378a0613ac3dfdcf7289daf4",
+      "email": "audit-1796554494011-A@withus.test"
+    },
+    {
+      "name": "审计B",
+      "userId": "d6f42a64533b7bb6656018ef1f399f19d2f3",
+      "email": "audit-1796554494011-B@withus.test"
+    },
+    {
+      "name": "审计C",
+      "userId": "e9bf2d99305b1c7d47684e8ccb981720427f",
+      "email": "audit-1796554494011-C@withus.test"
+    },
+    {
+      "name": "审计D",
+      "userId": "ab35ec69e1463657cc67cb37719c80b8e893",
+      "email": "audit-1796554494011-D@withus.test"
+    }
+  ],
+  "trip": {
+    "id": "19e507f9f547673235738953b8b93b3f350f",
+    "name": "四人真实协作审计-1796554494011",
+    "inviteLength": 36
+  },
+  "completedAt": "2026-12-06T10:55:12.845Z",
+  "status": "pass"
+}

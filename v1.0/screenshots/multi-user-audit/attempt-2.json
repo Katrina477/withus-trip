@@ -1,0 +1,144 @@
+{
+  "startedAt": "2026-12-06T10:53:23.894Z",
+  "origin": "http://127.0.0.1:5174",
+  "api": "http://127.0.0.1:8787/api",
+  "steps": [
+    {
+      "name": "四个独立 Chromium 进程通过 UI 注册，用户 ID 与令牌均不同",
+      "status": "pass",
+      "evidence": {
+        "browserProcesses": 4,
+        "isolatedContexts": 4,
+        "distinctUserIds": 4,
+        "distinctTokens": 4
+      }
+    },
+    {
+      "name": "A 通过 UI 创建空白旅行，服务端生成随机邀请码",
+      "status": "pass",
+      "evidence": {
+        "empty": true,
+        "inviteBits": 144
+      }
+    },
+    {
+      "name": "未加入成员拒绝读取/写入；无令牌拒绝；错误密码与无效邀请码拒绝",
+      "status": "pass",
+      "evidence": {
+        "outsiderRead": "FORBIDDEN",
+        "outsiderWrite": "FORBIDDEN",
+        "noToken": "AUTH",
+        "invalidInvite": "NOT_FOUND"
+      }
+    },
+    {
+      "name": "B、C、D 各自在 UI 输入邀请码加入，重复加入不产生重复成员",
+      "status": "pass",
+      "evidence": {
+        "members": 4,
+        "duplicateJoin": "idempotent",
+        "caseInsensitive": true
+      }
+    },
+    {
+      "name": "A UI 新增收藏，提交前 B 不可见，确认提交后 B 刷新可见",
+      "status": "pass",
+      "evidence": {
+        "beforeSubmit": 0,
+        "afterSubmit": 1
+      }
+    },
+    {
+      "name": "四个账号各自点赞，不能伪造其他成员点赞",
+      "status": "pass",
+      "evidence": {
+        "likes": 4,
+        "forgedVote": "FORBIDDEN"
+      }
+    },
+    {
+      "name": "B UI 新增行程并编辑，A 刷新看到新增与修改",
+      "status": "pass",
+      "evidence": {
+        "created": true,
+        "edited": true,
+        "start": "10:00"
+      }
+    },
+    {
+      "name": "B UI 删除行程并提交，A 刷新确认服务端删除",
+      "status": "pass",
+      "evidence": {
+        "remainingActivities": 0
+      }
+    },
+    {
+      "name": "B UI 记账 88.01 元由四人分摊，A 看到正确三笔结算",
+      "status": "pass",
+      "evidence": {
+        "cents": 8801,
+        "payer": "B",
+        "participants": 4,
+        "transfers": [
+          "审计A审计B¥ 22.01",
+          "审计C审计B¥ 22.00",
+          "审计D审计B¥ 22.00"
+        ]
+      }
+    },
+    {
+      "name": "A UI 创建任务，B UI 认领并完成，A 刷新获取真实状态",
+      "status": "pass",
+      "evidence": {
+        "owner": "B",
+        "done": true,
+        "stolenTask": "FORBIDDEN"
+      }
+    },
+    {
+      "name": "A UI 提交私密意见；B/C/D 原文读取及 B 代发被服务端拒绝",
+      "status": "pass",
+      "evidence": {
+        "source": "rules",
+        "othersRead": "FORBIDDEN",
+        "otherPublishes": "FORBIDDEN",
+        "unconfirmedPublish": "rejected",
+        "publicBeforeConsent": 0
+      }
+    },
+    {
+      "name": "A UI 主动授权发布，B 刷新只看到匿名提案，未收到原文/作者字段",
+      "status": "fail",
+      "error": "expect(locator).toBeVisible() failed\n\nLocator: getByText('建议成员共同讨论行程节奏、休息时间和预算，再由每位成员明确确认具体调整。', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('建议成员共同讨论行程节奏、休息时间和预算，再由每位成员明确确认具体调整。', { exact: true }) resolved to 2 elements:\n    1) <span>建议成员共同讨论行程节奏、休息时间和预算，再由每位成员明确确认具体调整。</span> aka getByRole('button', { name: '建议成员共同讨论行程节奏、休息时间和预算，再由每位成员明确确认具体调整。 匿名 · 查看建议' })\n    2) <span>建议成员共同讨论行程节奏、休息时间和预算，再由每位成员明确确认具体调整。</span> aka locator('uni-scroll-view').getByText('建议成员共同讨论行程节奏、休息时间和预算，再由每位成员明确确认具体调整。')\n\nCall log:\n  - Expect \"toBeVisible\" getByText('建议成员共同讨论行程节奏、休息时间和预算，再由每位成员明确确认具体调整。', { exact: true }) with timeout 5000ms\n  - waiting for getByText('建议成员共同讨论行程节奏、休息时间和预算，再由每位成员明确确认具体调整。', { exact: true })\n"
+    }
+  ],
+  "accounts": [
+    {
+      "name": "审计A",
+      "userId": "5915f678884fb831af29fe8133889faae930",
+      "email": "audit-1796554403894-A@withus.test"
+    },
+    {
+      "name": "审计B",
+      "userId": "016b2bda62885a765f4597391a0fa7dbf201",
+      "email": "audit-1796554403894-B@withus.test"
+    },
+    {
+      "name": "审计C",
+      "userId": "edb283332d993115cfb3e52ef76bc8421a0b",
+      "email": "audit-1796554403894-C@withus.test"
+    },
+    {
+      "name": "审计D",
+      "userId": "8228a91d2ea96f554daf0f03d53ccb0ea2f7",
+      "email": "audit-1796554403894-D@withus.test"
+    }
+  ],
+  "trip": {
+    "id": "d4c8b2edfeb7a892f195e229605420fc06df",
+    "name": "四人真实协作审计-1796554403894",
+    "inviteLength": 36
+  },
+  "status": "fail",
+  "error": "expect(locator).toBeVisible() failed\n\nLocator: getByText('建议成员共同讨论行程节奏、休息时间和预算，再由每位成员明确确认具体调整。', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('建议成员共同讨论行程节奏、休息时间和预算，再由每位成员明确确认具体调整。', { exact: true }) resolved to 2 elements:\n    1) <span>建议成员共同讨论行程节奏、休息时间和预算，再由每位成员明确确认具体调整。</span> aka getByRole('button', { name: '建议成员共同讨论行程节奏、休息时间和预算，再由每位成员明确确认具体调整。 匿名 · 查看建议' })\n    2) <span>建议成员共同讨论行程节奏、休息时间和预算，再由每位成员明确确认具体调整。</span> aka locator('uni-scroll-view').getByText('建议成员共同讨论行程节奏、休息时间和预算，再由每位成员明确确认具体调整。')\n\nCall log:\n  - Expect \"toBeVisible\" getByText('建议成员共同讨论行程节奏、休息时间和预算，再由每位成员明确确认具体调整。', { exact: true }) with timeout 5000ms\n  - waiting for getByText('建议成员共同讨论行程节奏、休息时间和预算，再由每位成员明确确认具体调整。', { exact: true })\n"
+}

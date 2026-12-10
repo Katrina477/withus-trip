@@ -1,0 +1,47 @@
+[
+  {
+    "selector": "topbar",
+    "y": 0,
+    "height": 71
+  },
+  {
+    "selector": "section-head analysis-heading",
+    "y": 71,
+    "height": 66
+  },
+  {
+    "selector": "spending-analysis",
+    "y": 137,
+    "height": 126
+  },
+  {
+    "selector": "ledger-filters",
+    "y": 263,
+    "height": 66
+  },
+  {
+    "selector": "ledger-date",
+    "y": 329,
+    "height": 33
+  },
+  {
+    "selector": "bill-row",
+    "y": 362,
+    "height": 67.890625
+  },
+  {
+    "selector": "bill-row",
+    "y": 429.890625,
+    "height": 67.890625
+  },
+  {
+    "selector": "bill-row",
+    "y": 497.78125,
+    "height": 67.890625
+  },
+  {
+    "selector": "bottom-nav",
+    "y": 772,
+    "height": 56
+  }
+]

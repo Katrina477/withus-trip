@@ -1,0 +1,20 @@
+{
+  "name": "WithUs",
+  "appid": "__UNI__WITHUS",
+  "description": "让旅行更简单，让相处更舒服",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "uniStatistics": {
+    "enable": false
+  },
+  "h5": {
+    "title": "WithUs"
+  },
+  "mp-weixin": {
+    "appid": "wxbce833d891728df3",
+    "setting": {
+      "urlCheck": false
+    }
+  },
+  "vueVersion": "3"
+}
