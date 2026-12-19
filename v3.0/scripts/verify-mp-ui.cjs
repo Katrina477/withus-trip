@@ -1,0 +1,3 @@
+const a=require('miniprogram-automator');
+(async()=>{const m=await a.connect({wsEndpoint:'ws://127.0.0.1:9421'});try{const p=await m.currentPage();const c=await p.$('[u-i="95c6c164-0"]');const buttons=await c.$$('button');await buttons[1].tap();await(await c.$('#account-email')).input(`presentation${Date.now()}`);await(await c.$('#account-password')).input(require('node:crypto').randomBytes(12).toString('hex'));await(await c.$('#account-name')).input('展示甲');await(await c.$('.primary')).tap();await p.waitFor(1500);console.log('account',await(await p.$('.identity-button')).text());await m.screenshot({path:'screenshots/mp-ui-account.png'});}finally{await m.disconnect()}})().catch(e=>{console.error(e.message);process.exit(1)});
+
